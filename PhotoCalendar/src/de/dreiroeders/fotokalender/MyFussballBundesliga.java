@@ -691,7 +691,16 @@ public class MyFussballBundesliga {
 	};
 
 
-	private static Club find1Club(String strName) {
+	public static float getClubImpHeim(String strName) {
+		Club clb = 	find1Club(strName);
+		if (clb == null) {
+			return 0f;
+		} else {
+			return clb.mfImpHeim;
+		}
+	}
+
+	public static Club find1Club(String strName) {
 		String strNames[] = strName.split(" ");
 		Club retVal = null;
 		for (int iB = 0; iB < strNames.length && retVal == null; ++iB) {
