@@ -38,7 +38,8 @@ public class CalendarSheet {
 	public static final float FWeight_whitewall_A2_hoch_facX1 = 1f/7f;
 	public static final float FWeight_whitewall_A2_hoch = (17.3f/21f)/(1+FWeight_whitewall_A2_hoch_facX1); // de.whitewall.com MARKANT (WEISS) A2 hoch
 	public static final float FWeight_A3_landscape_0 = 1.26f; // for Kalender DIN A3 quer ohne sonstige Texte
-	
+	public static final float FWeight_A3_Rossmann = 1.66f;
+
 	public static int maxWidth = 20000;
 	public static int maxHeight= 20000;
 	
@@ -227,6 +228,17 @@ public class CalendarSheet {
 			int h2 = (int)(w2/fWeight+.9);
 			mX0 = (int)(w2/30f+0.99);
 			mY0 = (int)(w2/30f+0.99);;
+			mX1 = w2/8+1;
+			mX9 = mX0;
+			mY9 = mY0*3;
+			mX5 = w2*7/8;
+			mY5 = h2;
+		} else
+		if (fWeight < FWeight_A3_Rossmann+.001f) {
+			int w2 = Math.max((int)(usuableWidth*8/7), (int)(usuableHeight*fWeight))+2;
+			int h2 = (int)(w2/fWeight+.9);
+			mX0 = (int)(w2/100f+0.99);
+			mY0 = (int)(w2/100f+0.99);;
 			mX1 = w2/8+1;
 			mX9 = mX0;
 			mY9 = mY0*3;

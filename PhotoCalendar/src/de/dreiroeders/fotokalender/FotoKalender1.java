@@ -119,28 +119,42 @@ public class FotoKalender1 extends PhotoCalendar {
 			MiRoeIoUtil.logException("Problem with JANUARY sheet", ex);
 		}
 
-		if (trgOpt.bDoIt(Calendar.FEBRUARY)) try {
-			final String inDirDrone24 = "C:\\Users\\MiRoe\\Pictures\\WhatsApp\\2024 Drone\\";
-			var sheet = new CalendarSheetAutoArrange1(THIS_YEAR, Calendar.FEBRUARY, mDates);
-			Draw1ImageI img;
-			img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\S_Köhler_2025-09\\Disney Photos\\DisneylandParis-id79051389.jpg");
-			img.setCenterPoint(.48f, .51f);
-			sheet.addImage(img);
-			img = new Draw1ImageI(inDirDrone24+"20241225_143516_1.jpg");
-			img.setSourceBounds(new Rectangle(480, 200, 960, 540));
-			sheet.addImage(img);
-			img = new Draw1ImageI(inDirDrone24+"WhatsApp Video 2024-12-25 um 15.08.07_260d3dbf_1");
-			img.setCenterPoint(.6f, .5f);
-			sheet.addImage(img);
-			img = new Draw1ImageI(inDirDrone24+"WhatsApp Video 2024-12-25 um 19.26.04_183d223c_5.jpg");
-			sheet.addImage(img);
-			sheet.startMakingIt(strOutDir);
+		Draw1ImageI imgStephAdriVikAlps = new Draw1ImageI("C:/Users/MiRoe/Pictures/WhatsApp/WhatsApp Image 2026-07-28 at 20.00.17.jpeg");
+		imgStephAdriVikAlps.setCenterPoint(.5f, .5f);
+
+		if (trgOpt.bDoIt(Calendar.FEBRUARY) || trgOpt.bDoIt(Calendar.MARCH)) try {
+			var sheet = new CalendarSheet(THIS_YEAR, Calendar.FEBRUARY, mDates);
+			sheet.prepareImage(2796);
+			SourceImage img;
+			float fH1 = CalendarSheet.fWeight < 1.5f ? .66f : 1f;
+			float fCY1 = CalendarSheet.fWeight < 1.5f ? .45f : .486f;
+			img = new SourceImage("C:/Users/MiRoe/Pictures/WhatsApp/WhatsApp Image 2026-07-28 at 20.00.18.5.jpeg");
+			sheet.drawImage(img, .5f, fCY1, 0, 0, 0, .33, fH1);
+			img = new SourceImage("C:/Users/MiRoe/Pictures/WhatsApp/WhatsApp Image 2026-07-28 at 20.00.18.4.jpeg");
+			sheet.drawImage(img, .5f,.5f, 0, .335, 0, .33, fH1);
+			img = new SourceImage("C:/Users/MiRoe/Pictures/WhatsApp/WhatsApp Image 2026-07-28 at 20.00.18.2.jpeg");
+			sheet.drawImage(img, .5f,.5f, 0, .67, 0, .33, fH1);
+			if (fH1 < .9f) {
+				sheet.drawImage(imgStephAdriVikAlps, .5f,.67f, 0, 0, fH1+.006, .498, 1f-fH1-.006);
+				imgStephAdriVikAlps = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Image 2026-07-28 at 20.00.17.2.jpeg");
+				imgStephAdriVikAlps.setCenterPoint(12f/21f, .5f);
+				img = new SourceImage("C:/Users/MiRoe/Pictures/WhatsApp/WhatsApp Image 2026-07-28 at 20.00.18.3.jpeg");
+				sheet.drawImage(img, .5f,.5f, 0, .502, .666, .498, .334);
+			}
+			if (trgOpt.bDoIt(Calendar.FEBRUARY)) {
+				sheet.drawCalDates();
+				sheet.writeInDir(strOutDir);
+			}
 		} catch (Exception ex) {
 			MiRoeIoUtil.logException("Problem with FEBRUARY", ex);
 		}
 
 		if (trgOpt.bDoIt(Calendar.MARCH)) try {
-			makeViksGeburtstag(Calendar.MARCH, strOutDir);
+			var sheet = new CalendarSheet(THIS_YEAR, Calendar.MARCH, mDates);
+			sheet.prepareImage(2305);
+			sheet.drawImage(imgStephAdriVikAlps, imgStephAdriVikAlps.iCenterPoint.x, .5, 0,.0, 0, 1f, 1f);
+			sheet.drawCalDates();
+			sheet.writeInDir(strOutDir);
 		} catch (Exception ex) {
 			MiRoeIoUtil.logException("Problem with MARCH", ex);
 		}
@@ -178,17 +192,25 @@ public class FotoKalender1 extends PhotoCalendar {
 				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Image 2026-07-12 at 17.33.19.jpeg");
 				img.setSourceBounds(new Rectangle(0, 400, 924, 1600));
 				sheet.setImage1(img);
-				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Image 2026-07-12 at 17.31.46.jpeg");
-				sheet.addImage2(img);
+				if (CalendarSheet.fWeight < 1.5f) {
+					img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Image 2026-07-12 at 17.31.46.jpeg");
+					sheet.addImage2(img);
+				}
 				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Image 2026-07-12 at 17.33.16.jpeg");
 				sheet.addImage2(img);
 				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Image 2026-07-12 at 17.33.18.3.jpeg");
 				sheet.addImage2(img);
 				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Image 2026-07-12 at 17.33.17.jpeg");
-				//img.setSourceBounds(new Rectangle(400, 0, 1200, 924));
-				sheet.addImage1(img);
-				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Image 2026-07-12 at 17.33.18.jpeg");
-				sheet.addImage2(img);
+				if (CalendarSheet.fWeight < 1.5f) {
+					sheet.addImage1(img);
+				} else {
+					img.setSourceBounds(new Rectangle(500, 62, 1000, 800));
+					sheet.addImage2(img);
+				}
+				if (CalendarSheet.fWeight < 1.8f) {
+					img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Image 2026-07-12 at 17.33.18.jpeg");
+					sheet.addImage2(img);
+				}
 				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Image 2026-07-12 at 17.33.19.2.jpeg");
 				img.setCenterPoint(.5f, .46f);
 				sheet.addImage1(img);
@@ -208,16 +230,7 @@ public class FotoKalender1 extends PhotoCalendar {
 		}
 
 		if (trgOpt.bDoIt(Calendar.JULY)) try {
-			var sheet = new CalendarSheetCenterImage(THIS_YEAR, Calendar.JULY, mDates);
-			Draw1ImageI img;
-			img = new Draw1ImageI(FotoKalender_Disney.sDir1 + "79051374.jpg");
-			int wid = img.getWidth();
-			int hei = img.getHeight();
-			img.setSourceBounds(new Rectangle(wid/8, hei/15, wid*6/8, hei*9/10));
-			sheet.setImage1(img);
-			Random randomGen = new Random(THIS_YEAR * 12L + Calendar.JULY);
-			FotoKalender_Disney.addDisneyParkPics(sheet, null, randomGen, .14f, 3);
-			sheet.startMakingIt(strOutDir);
+			makeRafting2026(Calendar.JULY, strOutDir);
 		} catch (Exception ex) {
 			MiRoeIoUtil.logException("Problem with JULY", ex);
 		}
@@ -225,7 +238,103 @@ public class FotoKalender1 extends PhotoCalendar {
 		if (trgOpt.bDoIt(Calendar.AUGUST)) {
 			try {
 				var sheet = new CalendarSheet(THIS_YEAR, Calendar.AUGUST, mDates);
-				sheet.prepareImage(3145);
+				if ((THIS_YEAR % 2) == 0) {
+					sheet.prepareImage(3145);
+					int totWidth = sheet.getUsuableWidth();
+					int totHeight = sheet.getUsuableHeight();
+					int iSteg = totWidth/200;
+					int x6 = totWidth*2/3;
+					int h1 = (totHeight-2*iSteg)/3;
+					SourceImage img;
+					img = new SourceImage("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Bild 2025-08-12 um 11.22.16_b1c57472.jpg");
+					sheet.drawImage(img, 0.5, 0.5, 0, 0, 0, x6, h1);
+					img = new SourceImage("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Bild 2025-08-12 um 12.24.03_4fbf9d5b.jpg");
+					sheet.drawImage(img, 0.5, 0.5, 0, 0, h1+iSteg, x6, h1);
+					img = new SourceImage("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Bild 2025-08-12 um 18.31.23_eac4a0cb.jpg");
+					sheet.drawImage(img, 0.5, 0.5, 0, 0, 2*(h1+iSteg), x6, h1);
+					img = new SourceImage("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Bild 2025-08-12 um 11.22.16_f580c060.jpg");
+					sheet.drawImage(img, 0.5, 0.5, 0, x6+iSteg, 0, totWidth-x6-iSteg, totHeight);
+				} else {
+					sheet.prepareImage(3145);
+					int totWidth = sheet.getUsuableWidth();
+					int totHeight = sheet.getUsuableHeight();
+					int iSteg = totWidth/200;
+					SourceImage img;
+					img = new SourceImage("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Bild 2025-08-01 um 19.53.14_51465b53.jpg");
+					int wS1 = img.getWidth();
+					int hS1 = img.getHeight();
+					int y4 = totWidth * hS1 / wS1 / 2;
+					sheet.drawImage(img, 0.5, 0.5, 0, 0, 0, totWidth/2, y4);
+					img = new SourceImage("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Bild 2025-08-01 um 19.57.59_c3f4aa40.jpg");
+					sheet.drawImage(img, 0.4, 0.5, 0, totWidth/2+iSteg, 0, totWidth/2-iSteg, y4);
+					img = new SourceImage("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Bild 2025-08-01 um 19.57.59_647381e8.jpg");
+					sheet.drawImage(img, 0.5, 0.5, 0, 0, y4+iSteg, totWidth, totHeight-y4-iSteg);
+				}
+				sheet.drawCalDates();
+				sheet.writeInDir(strOutDir);
+			} catch (Exception ex) {
+				MiRoeIoUtil.logException("Problem with AUGUST", ex);
+			}
+		}
+		
+		if (trgOpt.bDoIt(Calendar.SEPTEMBER)) try {
+			if (THIS_YEAR == 2026) {
+				CalendarSheetAutoArrange1 sheet = new CalendarSheetAutoArrange1(THIS_YEAR, Calendar.SEPTEMBER, mDates);
+				Draw1ImageI img;
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\Screenshots\\Screenshot 2026-08-12 215442.png");
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20260812_143616.jpg");
+				img.setCenterPoint(.58f, .5f);
+				img.dRot = 90;
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20260812_143130.jpg");
+				img.dRot = 90;
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20260812_085153.jpg");
+				img.setCenterPoint(.43f, .5f);
+				img.dRot = 90;
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20260812_085406.jpg");
+				img.dRot = 90;
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20260812_143536b.jpg");
+				img.setCenterPoint(.5f, .45f);
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20260812_143253.jpg");
+				img.setCenterPoint(.4f, .5f);
+				img.dRot = 90;
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20260812_143639.jpg");
+				img.dRot = 90;
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20260812_143709.jpg");
+				img.setCenterPoint(.3f, .5f);
+				img.dRot = 90;
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\Wahl2026\\20260311_SPD_PK-Claim_4er-Gruppe_Foto-Anne-Hufnagl-5-1-1440x960.jpg");
+				img.setCenterPoint(.6f, .5f);
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\Wahl2026\\767161498_1474456788057097_8999563975451486479_n.jpg");
+				img.setCenterPoint(.5f, .4f);
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\Wahl2026\\18034135901821629_picture.jpg");
+				img.setCenterPoint(.35f, .45f);
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\Wahl2026\\18100507802206432_picture.jpg");
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\Wahl2026\\images.jpg");
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\Wahl2026\\img-3408-jpg.jpg");
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\Wahl2026\\Screenshot 2026-08-12 161755.png");
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\Wahl2026\\Screenshot 2026-08-12 214755.png");
+				sheet.addImage(img);
+				sheet.startMakingIt(strOutDir);
+			} else
+			if ((THIS_YEAR % 2) == 1) {
+				var sheet = new CalendarSheet(THIS_YEAR, Calendar.SEPTEMBER, mDates);
+				sheet.prepareImage(2397);
 				int totWidth = sheet.getUsuableWidth();
 				int totHeight = sheet.getUsuableHeight();
 				int iSteg = totWidth/200;
@@ -242,48 +351,52 @@ public class FotoKalender1 extends PhotoCalendar {
 				sheet.drawImage(img, 0.5, 0.5, 0, x6+iSteg, 0, totWidth-x6-iSteg, totHeight);
 				sheet.drawCalDates();
 				sheet.writeInDir(strOutDir);
-			} catch (Exception ex) {
-				MiRoeIoUtil.logException("Problem with AUGUST", ex);
+			} else {
+				CalendarSheetAutoArrange1 sheet = new CalendarSheetAutoArrange1(THIS_YEAR, Calendar.SEPTEMBER, mDates);
+				Draw1ImageI img;
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Bild 2025-09-22 um 19.30.53_e187a4f4.jpg");
+				img.setCenterPoint(.5f, .44f);
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20250920_153930.jpg");
+				img.setCenterPoint(.5f, .51f);
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20250920_154341.jpg");
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20250920_155347.jpg");
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20250920_161656.jpg");
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:/Users/MiRoe/Pictures/SamsungGalS23/DCIM/Camera/20250920_163521.2..jpg");
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:/Users/MiRoe/Pictures/SamsungGalS23/DCIM/Camera/20250920_161759.2.jpg");
+				img.setCenterPoint(.53f, .48f);
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20250920_153151.jpg");
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20250920_154135.jpg");
+				sheet.addImage(img);
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20250920_192218.jpg");
+				img.setCenterPoint(.45f, .5f);
+				img.dRot = 90;
+				sheet.addImage(img);
+				sheet.startMakingIt(strOutDir);
 			}
-		}
-		
-		if (trgOpt.bDoIt(Calendar.SEPTEMBER)) try {
-			var sheet = new CalendarSheet(THIS_YEAR, Calendar.SEPTEMBER, mDates);
-			sheet.prepareImage(3145);
-			int totWidth = sheet.getUsuableWidth();
-			int totHeight = sheet.getUsuableHeight();
-			int iSteg = totWidth/200;
-			SourceImage img;
-			img = new SourceImage("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Bild 2025-08-01 um 19.53.14_51465b53.jpg");
-			int wS1 = img.getWidth();
-			int hS1 = img.getHeight();
-			int y4 = totWidth * hS1 / wS1 / 2;
-			sheet.drawImage(img, 0.5, 0.5, 0, 0, 0, totWidth/2, y4);
-			img = new SourceImage("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Bild 2025-08-01 um 19.57.59_c3f4aa40.jpg");
-			sheet.drawImage(img, 0.4, 0.5, 0, totWidth/2+iSteg, 0, totWidth/2-iSteg, y4);
-			img = new SourceImage("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Bild 2025-08-01 um 19.57.59_647381e8.jpg");
-			sheet.drawImage(img, 0.5, 0.5, 0, 0, y4+iSteg, totWidth, totHeight-y4-iSteg);
-			sheet.drawCalDates();
-			sheet.writeInDir(strOutDir);
 		} catch (Exception ex) {
 			MiRoeIoUtil.logException("Problem with SEPTEMBER", ex);
 		}
 
 		if (trgOpt.bDoIt(Calendar.OCTOBER)) try {
-			var sheet = new CalendarSheet(THIS_YEAR, Calendar.OCTOBER, mDates);
-			sheet.prepareImage(5000);
-			sheet.drawText("Wichtige Aufgabe! Fotos machen mit Opas Smartphone:", sheet.getDefaultTextCol(), "Times New Roman", 0,
-					0, .0, .497, .028 );
-			sheet.drawImage("C:/Users/MiRoe/Pictures/WhatsApp/WhatsApp Bild 2025-07-19 um 16.56.57_743c6a3a.jpg",
-					.5f,.55f, 0, 0, .030, .497, .466 );
-			sheet.drawImage("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20250719_164621.jpg",
-					.5f,.5f, 90, .503, 0, .497, .496 );
-			sheet.drawImage("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20250719_165218.jpg",
-					.6f,.5f, 0, 0, .504, .497, .496 );
-			sheet.drawImage("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20250719_165702.jpg",
-					.48f,.5f, 90, .503, .504, .497, .496 );
-			sheet.drawCalDates();
-			sheet.writeInDir(strOutDir);
+			CalendarSheetAutoArrange1 sheet = new CalendarSheetAutoArrange1(THIS_YEAR, Calendar.OCTOBER, mDates);
+			Draw1ImageI img;
+			img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Image 2026-07-29 at 09.02.16.jpeg");
+			sheet.addImage(img);
+			img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Image 2026-07-29 at 10.56.46.jpeg");
+			sheet.addImage(img);
+			img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Image 2026-07-29 at 10.56.47.jpeg");
+			sheet.addImage(img);
+			img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Image 2026-07-29 at 10.56.47.2.jpeg");
+			sheet.addImage(img);
+			sheet.startMakingIt(strOutDir);
 		} catch (Exception ex) {
 			MiRoeIoUtil.logException("Problem with OCTOBER", ex);
 		}
@@ -301,11 +414,19 @@ public class FotoKalender1 extends PhotoCalendar {
 		}
 
 		if (trgOpt.bDoIt(Calendar.DECEMBER)) try {
-			var sheet = new CalendarSheet(THIS_YEAR, Calendar.DECEMBER, mDates);
-			sheet.prepareImage(4000);
-			sheet.drawImage("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Image 2025-12-23 at 17.27.13.jpeg", 15f/36f, .5, 0,.0, 0, 1f, 1f);
-			sheet.drawCalDates();
-			sheet.writeInDir(strOutDir);
+			CalendarSheetAutoArrange1 sheet = new CalendarSheetAutoArrange1(THIS_YEAR, Calendar.DECEMBER, mDates);
+			Draw1ImageI img;
+			for (int iP = 1; iP <= 4; ++iP) {
+				img = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\WhatsApp\\WhatsApp Video 2026-08-10 at 01.35.56_"+ iP +".jpg");
+				if (iP == 2) {
+					img.setCenterPoint(.4f, .5f);
+				}
+				if (iP == 4) {
+					img.setCenterPoint(.38f, .5f);
+				}
+				sheet.addImage(img);
+			}
+			sheet.startMakingIt(strOutDir);
 		} catch (Exception ex) {
 			MiRoeIoUtil.logException("Problem with DECEMBER", ex);
 		}
@@ -387,6 +508,37 @@ public class FotoKalender1 extends PhotoCalendar {
 				sheet.drawImage(inDirVK+"20200728_173524.jpg",                                   .45, .5, 0, .76, 0.23, .24,  0.25 );
 				sheet.drawPartImage("C:\\Users\\MiRoe\\Pictures\\Hambug Dungeons.jpg", 3650,1750,1000,500,0, .76, 0.49, .24,  0.25 );
 				sheet.drawPartImage("C:\\Users\\MiRoe\\Pictures\\Hambug Dungeons.jpg", 1250,1400,1000,500,0, .76, 0.75, .24,  0.25 );
+			}
+			sheet.drawCalDates();
+			sheet.writeInDir(strOutDir);
+		} catch (Exception ex) {
+			MiRoeIoUtil.logException("", ex);
+		}
+	}
+
+	public void makeRafting2026(int nMonth, String strOutDir) {
+		try {
+			CalendarSheet sheet = new CalendarSheet(THIS_YEAR, nMonth, mDates);
+			SourceImage img;
+			img = new SourceImage("C:\\Users\\MiRoe\\Documents\\F\\docs\\2026-07_Naturns\\Map-Raffting-Tour.png");
+			int iW1 = img.getWidth();
+			int iH1 = img.getHeight();
+			sheet.prepareImage(2*iW1);
+			int iWSh = sheet.getUsuableWidth();
+			int iHSh = sheet.getUsuableHeight();
+			int iHSteg = iHSh/200+1;
+			float fac1 = (float)iWSh/(float)(iW1*2);
+			sheet.drawImage(img, .5, .5, 0, iWSh/4f,0, iWSh/2f, iH1*fac1);
+			int y2 = (int)(iH1*fac1)+iHSteg;
+			img = new SourceImage("C:\\Users\\MiRoe\\Pictures\\rafting-adventure-suedtirol_rafting-22-07-christa_2026-07-23_1314\\GX15.jpg");
+			sheet.drawImage(img, .5, .5, 0, 0, y2, 1, iHSh-y2);
+			int h11 = y2-iHSh/20;
+			if (h11 > 3) {
+				img = new SourceImage("C:\\Users\\MiRoe\\Pictures\\rafting-adventure-suedtirol_rafting-22-07-christa_2026-07-23_1314\\GX13.jpg");
+				sheet.drawImage(img, .5, .5, 0, 0, .04, .247, h11);
+				img = new SourceImage("C:\\Users\\MiRoe\\Pictures\\rafting-adventure-suedtirol_rafting-22-07-christa_2026-07-23_1314\\GX16.jpg");
+				img.setSourceBounds(new Rectangle(1320,770, 2040-1320, 1330-770));
+				sheet.drawImage(img, .5, .5, 0, 0.753, .04, .247, h11);
 			}
 			sheet.drawCalDates();
 			sheet.writeInDir(strOutDir);

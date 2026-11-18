@@ -210,7 +210,7 @@ public class FotoKalender_2025 extends FotoKalender2 {
         int x3 = (trgW-trgCIW)/2;
         int y3 = (trgH-trgCIH)/2;
         int northCupRegH = y3-iSteg;
-        sheet.drawImage(northCupReg, .5f, .5f, 0, trgKlW+iSteg, 0, trgW-(trgKlW+iSteg), northCupRegH);
+        sheet.drawImage(northCupReg, .5f, .45f, 0, trgKlW+iSteg, 0, trgW-(trgKlW+iSteg), northCupRegH);
         sheet.drawImage(centerImg, .5f, .5f, 0, x3, y3, trgCIW, trgCIH);
         var painter = sheet.getPainter();
         painter.setColor(sheet.getBackgroundCol());
@@ -234,7 +234,7 @@ public class FotoKalender_2025 extends FotoKalender2 {
             final int MTY = 300;
             final int MTW = 2400 - MTX;
             final int MTH = 3300 - MTY;
-            var imgMichasTaufschein = new SourceImage(strMichasTaufschein).getImage().getSubimage(MTY, 3024-MTW-MTX, MTH, MTW);
+            var imgMichasTaufschein = new SourceImage(strMichasTaufschein).getImage().getSubimage(MTX, 3024-MTW-MTX, MTH, MTW);
             facY = (float)h7/MTH;
             int x8 = trgW-(int)(facY*MTW);
             sheet.drawImage(imgMichasTaufschein, .5f, .5f, 90, x8, y7, (trgW-x8), h7);
@@ -247,10 +247,10 @@ public class FotoKalender_2025 extends FotoKalender2 {
             int x7 = x8-w7-iSteg;
             sheet.drawImage(imgPolarTaufTeam, .5f, .5f, 0, x7, y7, w7, h7);
             int w6 = (int)(trgW*.38f);
-            String strTaufTeamMarsch1 = "C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20250615_111723_1.png";
+            String strTaufTeamMarsch1 = "C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20250615_111723_1c.jpg";
             sheet.drawImage(strTaufTeamMarsch1, .51f, .58f, -0.02, x7-w6-iSteg, y7, w6, h7);
-            int w5 = (int)(trgW*.4f);
-            int w5o = (int)(trgW*.35f);
+            int w5 = (int)(trgW*.2f);
+            int w5o = (int)(trgW*.15f);
             int x5 = x7-w6-w5o-iSteg;
             System.out.println("makeMichaPolarTaufe: x5 = "+ x5);
             if (x5 < iSteg) {
@@ -259,12 +259,19 @@ public class FotoKalender_2025 extends FotoKalender2 {
                 x5 = 0;
             }
             if (w5 > iSteg) {
-                drawImageRightTransparent(sheet, "C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20250615_111723_2.png",
-                        .5f, .5f, 0, x5, y7, w5, h7, w5o);
+                Draw1ImageI img32 = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20250615_111723_2.png");
+                int iW32 = img32.getWidth();
+                int iH32 = img32.getHeight();
+                img32.setSourceBounds(new Rectangle(0, 0, iW32*6/10, iH32));
+                img32.setCenterPoint(.5f, .5f);
+                drawImageRightTransparent(sheet, img32, x5, y7, w5, h7, w5o);
             }
             if (x5 > 1) {
-                drawImageRightTransparent(sheet,"C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20250615_111723_3.jpg",
-                        .5f, .5f, 0, 0, y7, 2*x5, h7, x5);
+                Draw1ImageI img32 = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\SamsungGalS23\\DCIM\\Camera\\20250615_111723_3.jpg");
+                int iW32 = img32.getWidth();
+                int iH32 = img32.getHeight();
+                img32.setSourceBounds(new Rectangle(iW32/12, 0, iW32/2, iH32));
+                drawImageRightTransparent(sheet, img32,0, y7, x5*4/3, h7, x5);
             }
         } /* end if (h7 > 3*iSteg) */
         sheet.drawCalDates();
@@ -286,6 +293,18 @@ public class FotoKalender_2025 extends FotoKalender2 {
         Draw1ImageI img = new Draw1ImageI(strInFileName);
         img.setCenterPoint(centerPointX, centerPointY);
         img.dRot = rotator;
+        drawImageRightTransparent(sheet, img, tx0, ty0, tWidth, tHeight, tWidthOpaque);
+    }
+
+    public static void drawImageRightTransparent(
+            CalendarSheet sheet,
+            Draw1ImageI img,
+            int tx0,
+            int ty0,
+            int tWidth,
+            int tHeight,
+            int tWidthOpaque
+    ) {
         img.outputImage = new BufferedImage(tWidth, tHeight, BufferedImage.TYPE_4BYTE_ABGR);
         img.iOutRect = new Rectangle(0, 0, tWidth, tHeight);
         MiRoesDraw.drawImage(img);
