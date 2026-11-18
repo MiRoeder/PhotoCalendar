@@ -6,6 +6,8 @@ import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 
 import javax.imageio.ImageIO;
@@ -112,19 +114,119 @@ public class SourceImage {
 		return ++nCurrentNumber;
 	}
 
-	@SuppressWarnings("ReassignedVariable")
 	public static File loadFile(String internetAddr) throws Exception {
-		int nr = getNextNumber();
-		int iDot = internetAddr.lastIndexOf('.');
-		String strExt = iDot > 0 ? internetAddr.substring(iDot) : "";
-		if (   strExt.indexOf('/') >= 0 || strExt.indexOf('\\')>= 0 || strExt.indexOf(':') >= 0
-			|| strExt.indexOf('*') >= 0 || strExt.indexOf('<') >= 0 || strExt.indexOf('>') >= 0
-			|| strExt.indexOf('?') >= 0 ) {
-			strExt = "";
+		File retVal = new File(getCacheFileName(internetAddr));
+		if (!retVal.exists()) {
+			HttpFile.HttpToFile(internetAddr, retVal, 10);
 		}
-		File retVal = new File("tmp/www" + nr + strExt);
-		HttpFile.HttpToFile(internetAddr, retVal, 10);
 		return retVal;
+	}
+
+	@SuppressWarnings("ReassignedVariable")
+	public static String getCacheFileName(/* NotNull: */ String internetAddr) {
+		File cacheDir = new File("cache");
+		cacheDir.mkdir();
+		StringBuilder retVal = new StringBuilder(64);
+		retVal.append("cache/");
+		StringBuilder fileExt = new StringBuilder();
+		int iSrc = 0;
+		if (internetAddr.startsWith("http://")) {
+			iSrc = "http://".length();
+		}
+		if (internetAddr.startsWith("https://")) {
+			iSrc = "https://".length();
+		}
+		if (internetAddr.startsWith("www.", iSrc)) {
+			iSrc += "www.".length();
+		}
+		int iLastPoint = -1;
+		boolean bAddedUnderLine = false;
+        while (iSrc < internetAddr.length()) {
+			char s1 = internetAddr.charAt(iSrc);
+			if (Character.isLetterOrDigit(s1)) {
+				if (iLastPoint < 0) {
+					if (retVal.length() < 16) {
+						retVal.append(s1);
+						bAddedUnderLine = false;
+					}
+				} else {
+					if (fileExt.length() < 8) {
+						fileExt.append(s1);
+						bAddedUnderLine = false;
+					}
+				}
+			} else
+			if (s1 == '.') {
+				iLastPoint = iSrc;
+				if (!fileExt.isEmpty() && retVal.length() + fileExt.length() <= 29) {
+					retVal.append('_').append(fileExt);
+					bAddedUnderLine = false;
+				}
+				fileExt.setLength(0);
+			} else
+			if (!bAddedUnderLine) {
+				if (iLastPoint < 0) {
+					if (retVal.length() < 29) {
+						retVal.append('_');
+						bAddedUnderLine = true;
+					}
+				} else {
+					if (fileExt.length() < 8) {
+						fileExt.append('_');
+						bAddedUnderLine = true;
+					}
+				}
+			}
+            iSrc++;
+        }
+		if (!bAddedUnderLine) {
+			retVal.append('_');
+		}
+		addMsgDigest(internetAddr, retVal);
+		if (!fileExt.isEmpty()) {
+			retVal.append('.').append(fileExt);
+		}
+        return retVal.toString();
+	}
+
+	/* Creates a MD5 message digest from strIn.
+	   Then message digest will be added to the second parameter toAddMsgDigest.
+	   This message digest is Base32 coded, to make it human readable */
+	public static void addMsgDigest(String strIn, /* Out: */ StringBuilder toAddMsgDigest) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("MD5");
+			byte [] inDigest = strIn.getBytes();
+			byte [] retValDig =	md.digest(inDigest);
+			getBase32String(retValDig, toAddMsgDigest);
+		} catch (NoSuchAlgorithmException ex) {
+            MiRoeIoUtil.logException("problem with MD5 algorithm", ex);
+			toAddMsgDigest.append("00");
+        }
+    }
+
+	public static void getBase32String(byte[] inBytes, StringBuilder result) {
+		for (int iB = 0; iB < inBytes.length*8; iB+=5) {
+			int iB1 = iB & 7;
+			int iB2 = iB >> 3;
+			byte b1;
+			if (iB1 <= 3) {
+				b1 = (byte)((inBytes[iB2] >> (3-iB1)) & 0x1F);
+			} else {
+				b1 = (byte)((inBytes[iB2] << (iB1-3)) & 0x1F);
+				if (iB2 < inBytes.length-1) {
+					b1 |= (byte)((inBytes[iB2+1] >> (11-iB1)) & (0x1F >> (8-iB1)));
+				}
+			}
+			result.append(getBase32Char(b1));
+		}
+	}
+
+	public static char getBase32Char(int byte1) {
+		if (0 <= byte1 && byte1 < 26) {
+			return (char) (byte1 + 'A');
+		} else {
+			return (char) (byte1 - 26 + '2');
+		}
 	}
 
 	private void setImageFromSrcName() {
@@ -133,13 +235,22 @@ public class SourceImage {
 			writeFilePaths("null = 0");
 		} else
 		if (m_srcFileName.contains("://")) {
+			File loadedFile = null;
 			try {
-				File loadedFile = loadFile(m_srcFileName);
+				loadedFile = loadFile(m_srcFileName);
 				setImageFromSrcFileName(loadedFile);
 			} catch (Exception ex) {
 				MiRoeIoUtil.logException("Problem with "+m_srcFileName, ex);
 				m_iStatus = -1;
-				writeFilePaths("m_srcFileName");
+				if (loadedFile != null && loadedFile.exists()) {
+					try {
+						loadedFile.delete();
+					} catch (Exception ex2) {
+						MiRoeIoUtil.logException("Problem with deleting " + m_srcFileName, ex2);
+					}
+				}
+				writeFilePaths(m_srcFileName);
+				MiRoesDraw.diagOut(m_image);
 			}
 		} else {
 			setImageFromSrcFileName(new File(m_srcFileName));
@@ -222,7 +333,7 @@ public class SourceImage {
 			StringBuilder pat1 = new StringBuilder();
 			for (int iS = iY; iS < pathes.length; ++iS) {
 				if (iS > iY) {
-					pat1.append('\\');
+					pat1.append('/');
 				}
 				pat1.append(pathes[iS]);
 			}
