@@ -17,7 +17,7 @@ public class MyFussballBundesliga {
 		addTermin(cal,29,30,8,2026,"FC Augsburg","FC Schalke 04");
 		addTermin(cal,29,30,8,2026,"1. FSV Mainz 05","SC Paderborn 07");
 		addTermin(cal,29,30,8,2026,"1. FC Union Berlin","Eintracht Frankfurt");
-		addTermin(cal,29,30,8,2026,"1. FC K\u00F6ln","TSG Hoffenheim");
+		addTermin(cal,29, 8,2026,"1. FC K\u00F6ln","TSG Hoffenheim");
 		addTermin(cal,29,30,8,2026,"SV Elversberg","Bayer 04 Leverkusen");
 		addTermin(cal,4,-6,9,2026,"VfB Stuttgart","1. FC K\u00F6ln");
 		addTermin(cal,4,-6,9,2026,"TSG Hoffenheim","Borussia Dortmund");
@@ -34,10 +34,10 @@ public class MyFussballBundesliga {
 		addTermin(cal,11,-13,9,2026,"Sport-Club Freiburg","Borussia M\u00F6nchengladbach");
 		addTermin(cal,11,-13,9,2026,"FC Augsburg","Bayer 04 Leverkusen");
 		addTermin(cal,11,-13,9,2026,"1. FSV Mainz 05","Eintracht Frankfurt");
-		addTermin(cal,11,-13,9,2026,"1. FC Union Berlin","FC Schalke 04");
+		addTermin(cal, 11,9,2026,"1. FC Union Berlin","FC Schalke 04");
 		addTermin(cal,11,-13,9,2026,"1. FC K\u00F6ln","SV Werder Bremen");
 		addTermin(cal,11,-13,9,2026,"SV Elversberg","FC Bayern M\u00FCnchen");
-		addTermin(cal,18,-20,9,2026,"FC Bayern M\u00FCnchen","1. FC Union Berlin");
+		addTermin(cal, 18,9,2026,"FC Bayern M\u00FCnchen","1. FC Union Berlin");
 		addTermin(cal,18,-20,9,2026,"VfB Stuttgart","Borussia Dortmund");
 		addTermin(cal,18,-20,9,2026,"Bayer 04 Leverkusen","RB Leipzig");
 		addTermin(cal,18,-20,9,2026,"Eintracht Frankfurt","Sport-Club Freiburg");
@@ -115,11 +115,11 @@ public class MyFussballBundesliga {
 		addTermin(cal,4,-6,12,2026,"Sport-Club Freiburg","TSG Hoffenheim");
 		addTermin(cal,4,-6,12,2026,"Eintracht Frankfurt","SV Werder Bremen");
 		addTermin(cal,4,-6,12,2026,"FC Augsburg","1. FC K\u00F6ln");
-		addTermin(cal,4,-6,12,2026,"1. FC Union Berlin","Hamburger SV");
+		addTermin(cal,5,12,2026,"1. FC Union Berlin","Hamburger SV");
 		addTermin(cal,4,-6,12,2026,"FC Schalke 04","Borussia Dortmund");
 		addTermin(cal,4,-6,12,2026,"SV Elversberg","VfB Stuttgart");
 		addTermin(cal,11,-13,12,2026,"Borussia Dortmund","FC Augsburg");
-		addTermin(cal,11,-13,12,2026,"VfB Stuttgart","1. FC Union Berlin");
+		addTermin(cal,12,12,2026,"VfB Stuttgart","1. FC Union Berlin");
 		addTermin(cal,11,-13,12,2026,"TSG Hoffenheim","FC Bayern M\u00FCnchen");
 		addTermin(cal,11,-13,12,2026,"1. FSV Mainz 05","Sport-Club Freiburg");
 		addTermin(cal,11,-13,12,2026,"Borussia M\u00F6nchengladbach","Eintracht Frankfurt");
@@ -133,7 +133,7 @@ public class MyFussballBundesliga {
 		addTermin(cal,18,-20,12,2026,"Sport-Club Freiburg","VfB Stuttgart");
 		addTermin(cal,18,-20,12,2026,"FC Augsburg","SC Paderborn 07");
 		addTermin(cal,18,-20,12,2026,"1. FSV Mainz 05","1. FC K\u00F6ln");
-		addTermin(cal,18,-20,12,2026,"1. FC Union Berlin","TSG Hoffenheim");
+		addTermin(cal,20,-20,12,2026,"1. FC Union Berlin","TSG Hoffenheim");
 		addTermin(cal,18,-20,12,2026,"FC Schalke 04","Borussia M\u00F6nchengladbach");
 		addTermin(cal,18,-20,12,2026,"SV Elversberg","Hamburger SV");
 		addTermin(cal,8,-10,1,2027,"Borussia Dortmund","1. FSV Mainz 05");
@@ -143,14 +143,14 @@ public class MyFussballBundesliga {
 		addTermin(cal,8,-10,1,2027,"Borussia M\u00F6nchengladbach","FC Bayern M\u00FCnchen");
 		addTermin(cal,8,-10,1,2027,"Hamburger SV","Bayer 04 Leverkusen");
 		addTermin(cal,8,-10,1,2027,"1. FC K\u00F6ln","Sport-Club Freiburg");
-		addTermin(cal,8,-10,1,2027,"SV Werder Bremen","1. FC Union Berlin");
+		addTermin(cal,10,-10,1,2027,"SV Werder Bremen","1. FC Union Berlin");
 		addTermin(cal,8,-10,1,2027,"SC Paderborn 07","RB Leipzig");
 		addTermin(cal,12,-14,1,2027,"FC Bayern M\u00FCnchen","Bayer 04 Leverkusen");
 		addTermin(cal,12,-14,1,2027,"RB Leipzig","VfB Stuttgart");
 		addTermin(cal,12,-14,1,2027,"Sport-Club Freiburg","Hamburger SV");
 		addTermin(cal,12,-14,1,2027,"FC Augsburg","Borussia M\u00F6nchengladbach");
 		addTermin(cal,12,-14,1,2027,"1. FSV Mainz 05","TSG Hoffenheim");
-		addTermin(cal,12,-14,1,2027,"1. FC Union Berlin","SC Paderborn 07");
+		addTermin(cal,13,1,2027,"1. FC Union Berlin","SC Paderborn 07");
 		addTermin(cal,12,-14,1,2027,"1. FC K\u00F6ln","Borussia Dortmund");
 		addTermin(cal,12,-14,1,2027,"FC Schalke 04","SV Werder Bremen");
 		addTermin(cal,12,-14,1,2027,"SV Elversberg","Eintracht Frankfurt");
@@ -159,7 +159,7 @@ public class MyFussballBundesliga {
 		addTermin(cal,15,-17,1,2027,"TSG Hoffenheim","RB Leipzig");
 		addTermin(cal,15,-17,1,2027,"Bayer 04 Leverkusen","FC Schalke 04");
 		addTermin(cal,15,-17,1,2027,"Eintracht Frankfurt","FC Bayern M\u00FCnchen");
-		addTermin(cal,15,-17,1,2027,"Borussia M\u00F6nchengladbach","1. FC Union Berlin");
+		addTermin(cal,16,1,2027,"Borussia M\u00F6nchengladbach","1. FC Union Berlin");
 		addTermin(cal,15,-17,1,2027,"Hamburger SV","FC Augsburg");
 		addTermin(cal,15,-17,1,2027,"SV Werder Bremen","SV Elversberg");
 		addTermin(cal,15,-17,1,2027,"SC Paderborn 07","1. FC K\u00F6ln");
@@ -616,8 +616,8 @@ public class MyFussballBundesliga {
 		public final String mStrIcoName; // The name of the icon.
 				// It must contain the name of the club as used by the list 
 				// in  addMyFussballBundesliga(FotoKalender cal)
-		public final float mfImpHeim;  // The importance of the club for you when it plays at home
-		public final float mfImpAusw;  // The importance of the club for you when it plays away
+		public float mfImpHeim;  // The importance of the club for you when it plays at home
+		public float mfImpAusw;  // The importance of the club for you when it plays away
 		
 		/**
 		 * 
@@ -666,7 +666,7 @@ public class MyFussballBundesliga {
 			new Club("Hamburger SV.jpg", .0f, 1f),
 			new Club("Hannover 96.jpg", .94f, 1f),
 			new Club("Hansa Rostock.png", .0f, 1f),
-			new Club("Hertha BSC.jpg", 2, 2f),
+			new Club("Hertha BSC.jpg", 1f, 1f),
 			new Club("Holstein Kiel.png", 0f, 1f),
 			new Club("Karlsruher SC.png", .93f, 1f),
 			new Club("RB Leipzig.png", 0f, 1f),
@@ -690,6 +690,16 @@ public class MyFussballBundesliga {
 			new Club("FC Energie Cottbus.png", 0f, 1f),
 	};
 
+
+	public static void setClubImpHeim(String strName, float fImpHeim, float fImpAusw) {
+		Club clb = 	find1Club(strName);
+		if (clb == null) {
+			System.out.println("Club " + strName + " not found!");
+		} else {
+			clb.mfImpHeim = fImpHeim;
+			clb.mfImpAusw = fImpAusw;
+		}
+	}
 
 	public static float getClubImpHeim(String strName) {
 		Club clb = 	find1Club(strName);

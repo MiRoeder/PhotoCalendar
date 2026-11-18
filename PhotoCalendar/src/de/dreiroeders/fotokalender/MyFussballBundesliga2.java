@@ -18,7 +18,7 @@ public class MyFussballBundesliga2 extends MyFussballBundesliga {
 		addTermin(cal,	8	,	9	,	8	,	2026 , "FC Energie Cottbus", "Hannover 96");
 		addTermin(cal,	14	,	-16	,	8	,	2026 , "Hannover 96", "VfL Wolfsburg");
 		addTermin(cal,	14	,	-16	,	8	,	2026 , "1. FC Kaiserslautern", "Karlsruher SC");
-		addTermin(cal,	14	,	-16	,	8	,	2026 , "Hertha BSC", "1. FC Heidenheim 1846");
+		addTermin(cal,	15	,	8	,	2026 , "Hertha BSC", "1. FC Heidenheim 1846");
 		addTermin(cal,	14	,	-16	,	8	,	2026 , "SG Dynamo Dresden", "SV Darmstadt 98");
 		addTermin(cal,	14	,	-16	,	8	,	2026 , "Holstein Kiel", "FC St. Pauli");
 		addTermin(cal,	14	,	-16	,	8	,	2026 , "DSC Arminia Bielefeld", "FC Energie Cottbus");
@@ -32,12 +32,12 @@ public class MyFussballBundesliga2 extends MyFussballBundesliga {
 		addTermin(cal,	28	,	-30	,	8	,	2026 , "VfL Bochum 1848", "VfL Osnabrück");
 		addTermin(cal,	28	,	-30	,	8	,	2026 , "Karlsruher SC", "VfL Wolfsburg");
 		addTermin(cal,	28	,	-30	,	8	,	2026 , "1. FC Magdeburg", "Holstein Kiel");
-		addTermin(cal,	28	,	-30	,	8	,	2026 , "Eintracht Braunschweig", "Hertha BSC");
+		addTermin(cal,	28	,	8	,	2026 , "Eintracht Braunschweig", "Hertha BSC");
 		addTermin(cal,	28	,	-30	,	8	,	2026 , "FC Energie Cottbus", "SpVgg Greuther Fürth");
 		addTermin(cal,	4	,	-6	,	9	,	2026 , "VfL Wolfsburg", "FC Energie Cottbus");
 		addTermin(cal,	4	,	-6	,	9	,	2026 , "Hannover 96", "Karlsruher SC");
 		addTermin(cal,	4	,	-6	,	9	,	2026 , "1. FC Kaiserslautern", "SV Darmstadt 98");
-		addTermin(cal,	4	,	-6	,	9	,	2026 , "Hertha BSC", "1. FC Magdeburg");
+		addTermin(cal,	6		,	9	,	2026 , "Hertha BSC", "1. FC Magdeburg");
 		addTermin(cal,	4	,	-6	,	9	,	2026 , "SG Dynamo Dresden", "VfL Bochum 1848");
 		addTermin(cal,	4	,	-6	,	9	,	2026 , "Holstein Kiel", "1. FC Nürnberg");
 		addTermin(cal,	4	,	-6	,	9	,	2026 , "DSC Arminia Bielefeld", "FC St. Pauli");
@@ -51,7 +51,7 @@ public class MyFussballBundesliga2 extends MyFussballBundesliga {
 		addTermin(cal,	11	,	-13	,	9	,	2026 , "Karlsruher SC", "FC Energie Cottbus");
 		addTermin(cal,	11	,	-13	,	9	,	2026 , "1. FC Magdeburg", "1. FC Kaiserslautern");
 		addTermin(cal,	11	,	-13	,	9	,	2026 , "Eintracht Braunschweig", "SG Dynamo Dresden");
-		addTermin(cal,	11	,	-13	,	9	,	2026 , "VfL Osnabrück", "Hertha BSC");
+		addTermin(cal,	 13	,	9	,	2026 , "VfL Osnabrück", "Hertha BSC");
 		addTermin(cal,	18	,	-20	,	9	,	2026 , "VfL Wolfsburg", "SV Darmstadt 98");
 		addTermin(cal,	18	,	-20	,	9	,	2026 , "Hannover 96", "VfL Bochum 1848");
 		addTermin(cal,	18	,	-20	,	9	,	2026 , "1. FC Kaiserslautern", "Eintracht Braunschweig");
@@ -126,14 +126,14 @@ public class MyFussballBundesliga2 extends MyFussballBundesliga {
 		addTermin(cal,	27	,	-29	,	11	,	2026 , "VfL Osnabrück", "Hannover 96");
 		addTermin(cal,	4	,	-6	,	12	,	2026 , "VfL Wolfsburg", "1. FC Magdeburg");
 		addTermin(cal,	4	,	-6	,	12	,	2026 , "FC St. Pauli", "1. FC Heidenheim 1846");
-		addTermin(cal,	4	,	-6	,	12	,	2026 , "Hannover 96", "Hertha BSC");
+		addTermin(cal,	5	,	12	,	2026 , "Hannover 96", "Hertha BSC");
 		addTermin(cal,	4	,	-6	,	12	,	2026 , "SV Darmstadt 98", "Eintracht Braunschweig");
 		addTermin(cal,	4	,	-6	,	12	,	2026 , "1. FC Kaiserslautern", "SpVgg Greuther Fürth");
 		addTermin(cal,	4	,	-6	,	12	,	2026 , "1. FC Nürnberg", "VfL Bochum 1848");
 		addTermin(cal,	4	,	-6	,	12	,	2026 , "Karlsruher SC", "Holstein Kiel");
 		addTermin(cal,	4	,	-6	,	12	,	2026 , "DSC Arminia Bielefeld", "SG Dynamo Dresden");
 		addTermin(cal,	4	,	-6	,	12	,	2026 , "FC Energie Cottbus", "VfL Osnabrück");
-		addTermin(cal,	11	,	-13	,	12	,	2026 , "Hertha BSC", "SV Darmstadt 98");
+		addTermin(cal,	12	,	12	,	2026 , "Hertha BSC", "SV Darmstadt 98");
 		addTermin(cal,	11	,	-13	,	12	,	2026 , "VfL Bochum 1848", "1. FC Heidenheim 1846");
 		addTermin(cal,	11	,	-13	,	12	,	2026 , "SG Dynamo Dresden", "FC Energie Cottbus");
 		addTermin(cal,	11	,	-13	,	12	,	2026 , "Holstein Kiel", "Hannover 96");
@@ -143,7 +143,7 @@ public class MyFussballBundesliga2 extends MyFussballBundesliga {
 		addTermin(cal,	11	,	-13	,	12	,	2026 , "SpVgg Greuther Fürth", "VfL Wolfsburg");
 		addTermin(cal,	11	,	-13	,	12	,	2026 , "VfL Osnabrück", "FC St. Pauli");
 		addTermin(cal,	18	,	-20	,	12	,	2026 , "VfL Wolfsburg", "DSC Arminia Bielefeld");
-		addTermin(cal,	18	,	-20	,	12	,	2026 , "FC St. Pauli", "Hertha BSC");
+		addTermin(cal,	19	,	12	,	2026 , "FC St. Pauli", "Hertha BSC");
 		addTermin(cal,	18	,	-20	,	12	,	2026 , "1. FC Heidenheim 1846", "Eintracht Braunschweig");
 		addTermin(cal,	18	,	-20	,	12	,	2026 , "Hannover 96", "1. FC Kaiserslautern");
 		addTermin(cal,	18	,	-20	,	12	,	2026 , "SV Darmstadt 98", "SpVgg Greuther Fürth");
@@ -152,7 +152,7 @@ public class MyFussballBundesliga2 extends MyFussballBundesliga {
 		addTermin(cal,	18	,	-20	,	12	,	2026 , "Karlsruher SC", "SG Dynamo Dresden");
 		addTermin(cal,	18	,	-20	,	12	,	2026 , "FC Energie Cottbus", "Holstein Kiel");
 		addTermin(cal,	15	,	-17	,	1	,	2027 , "1. FC Kaiserslautern", "FC Energie Cottbus");
-		addTermin(cal,	15	,	-17	,	1	,	2027 , "Hertha BSC", "1. FC Nürnberg");
+		addTermin(cal,	16	,	1	,	2027 , "Hertha BSC", "1. FC Nürnberg");
 		addTermin(cal,	15	,	-17	,	1	,	2027 , "SG Dynamo Dresden", "VfL Wolfsburg");
 		addTermin(cal,	15	,	-17	,	1	,	2027 , "Holstein Kiel", "VfL Bochum 1848");
 		addTermin(cal,	15	,	-17	,	1	,	2027 , "DSC Arminia Bielefeld", "Hannover 96");
@@ -162,7 +162,7 @@ public class MyFussballBundesliga2 extends MyFussballBundesliga {
 		addTermin(cal,	15	,	-17	,	1	,	2027 , "VfL Osnabrück", "SV Darmstadt 98");
 		addTermin(cal,	22	,	-24	,	1	,	2027 , "Hannover 96", "FC Energie Cottbus");
 		addTermin(cal,	22	,	-24	,	1	,	2027 , "1. FC Kaiserslautern", "VfL Wolfsburg");
-		addTermin(cal,	22	,	-24	,	1	,	2027 , "Hertha BSC", "VfL Bochum 1848");
+		addTermin(cal,	23	,	1	,	2027 , "Hertha BSC", "VfL Bochum 1848");
 		addTermin(cal,	22	,	-24	,	1	,	2027 , "SG Dynamo Dresden", "1. FC Nürnberg");
 		addTermin(cal,	22	,	-24	,	1	,	2027 , "Holstein Kiel", "SV Darmstadt 98");
 		addTermin(cal,	22	,	-24	,	1	,	2027 , "DSC Arminia Bielefeld", "Karlsruher SC");
