@@ -11,11 +11,26 @@ import de.dreiroeders.io.MiRoeIoUtil;
 import de.dreiroeders.workingonimages.BufferedImageSetPixImg_ABGR;
 import de.dreiroeders.workingonimages.MiRoesDraw;
 import de.dreiroeders.workingonimages.SourceImage;
+import de.dreiroeders.workingonimages.Draw1ImageI;
 
 public class MakeSheetFeuerwerke extends Thread {
 
+	public Draw1ImageI m_srcMainImg = null;
+	public int m_iHintsForNewYear = 0;
+	public boolean m_bWriteYear = false;
+	public int m_iMakeDarkerDenominator = 0;
+	public int m_iMakeDarkerNumerator = 0;
+
 	public static MakeSheetFeuerwerke startMaking(int nYear, int month, PersonalDates mDates, String strOutDir, int nOpt) {
-		MakeSheetFeuerwerke executor = new MakeSheetFeuerwerke(nYear, month, mDates, strOutDir, nOpt);
+		MakeSheetFeuerwerke executor = new MakeSheetFeuerwerke(nYear, month, mDates, strOutDir);
+		if ((nOpt & 2) == 2) {
+			executor.m_srcMainImg = new Draw1ImageI("C:\\Users\\MiRoe\\Pictures\\Berlin\\38962551524_0ee9419415_o.jpg");
+		} else {
+			executor.m_srcMainImg = new Draw1ImageI("https://www.3roeders.de/SamsungGalS23/20251008_200334a.jpg");
+			executor.m_srcMainImg.dRot = -0.018f;
+		}
+		executor.m_iHintsForNewYear = (nOpt & 1) != 0 ? 5 : 0;
+		executor.m_bWriteYear = ((nOpt & 4) == 0);
 		executor.start();
 		return executor;
 	}
@@ -115,17 +130,15 @@ public class MakeSheetFeuerwerke extends Thread {
 	private final int nMonth;
 	private final PersonalDates CAL_Dates;
 	private final String StrOUT_DIR;
-	private final int m_nOpt;
 	private CalendarSheet mSheet;
 	private int mNewYearDigitsCenterSpace;
 	
-	public MakeSheetFeuerwerke(int nYear, int month, PersonalDates mDates, String strOutDir, int nOpt) {
+	public MakeSheetFeuerwerke(int nYear, int month, PersonalDates mDates, String strOutDir) {
 		THIS_YEAR = nYear;
 		nMonth    = month;
 		SHOW_YEAR = month >= Calendar.DECEMBER ? nYear+1 : nYear;
 		CAL_Dates = mDates;
 		StrOUT_DIR= strOutDir;
-		m_nOpt = nOpt;
 		setName("MakeSheetFeuerwerke_"+nYear+"-"+month);
 		mNewYearDigitsCenterSpace = 0;
 	}
@@ -145,33 +158,31 @@ public class MakeSheetFeuerwerke extends Thread {
 	public void makeFeuerwerkBerlin() throws Exception {
 		mSheet = new CalendarSheet(THIS_YEAR, nMonth, CAL_Dates);
 		mSheet.mBackBackgroundCol = Color.BLACK;
-		SourceImage srcMainImg = null;
 		mSheet.prepareImage(5000, Color.BLACK);
-		if ((m_nOpt & 2) == 2) {
-			srcMainImg = new SourceImage("C:\\Users\\MiRoe\\Pictures\\Berlin\\38962551524_0ee9419415_o.jpg");
-		}
 		boolean bAddMoreFirework = true;
-		if (srcMainImg == null || !srcMainImg.isOk()) {
-			srcMainImg = new SourceImage("https://upload.wikimedia.org/wikipedia/commons/4/49/New_Year_Berlin.jpg");
-			bAddMoreFirework = !srcMainImg.isOk();
+		if (m_srcMainImg == null || !m_srcMainImg.isOk()) {
+			m_srcMainImg = new Draw1ImageI("https://upload.wikimedia.org/wikipedia/commons/4/49/New_Year_Berlin.jpg");
+			bAddMoreFirework = !m_srcMainImg.isOk();
 		}
-
-		if (!srcMainImg.isOk()) {
-			srcMainImg = new SourceImage("https://media.cntraveller.de/photos/67b461ca5030272ccf64ee16/16:9/w_2240,c_limit/Feenstaub%20und%20Pyrotechnik-PR-global-3.jpg");
+		if (!m_srcMainImg.isOk()) {
+			m_srcMainImg = new Draw1ImageI("https://media.cntraveller.de/photos/67b461ca5030272ccf64ee16/16:9/w_2240,c_limit/Feenstaub%20und%20Pyrotechnik-PR-global-3.jpg");
 			mNewYearDigitsCenterSpace = mSheet.getUsuableWidth()/12;
-			bAddMoreFirework = !srcMainImg.isOk();
+			bAddMoreFirework = !m_srcMainImg.isOk();
 		}
-		boolean bHintsForNewYear = (m_nOpt & 1) != 0;
-		if (srcMainImg.isOk()) {
-			BufferedImage mainImg = srcMainImg.getImage();
-			for (int ix = 0; ix < srcMainImg.getWidth(); ++ix) {
-				for (int iy = 0; iy < srcMainImg.getHeight(); ++iy) {
-					int dwPix = mainImg.getRGB(ix, iy);
-					dwPix = (((dwPix>>16)&0xFF)*3/4<<16) | (((dwPix>>8)&0xFF)*3/4<<8) | (((dwPix)&0xFF)*3/4);
-					mainImg.setRGB(ix, iy, dwPix);
+		if (m_srcMainImg.isOk()) {
+			BufferedImage mainImg = m_srcMainImg.getImage();
+			if (m_iMakeDarkerDenominator > m_iMakeDarkerNumerator) {
+				for (int ix = 0; ix < m_srcMainImg.getWidth(); ++ix) {
+					for (int iy = 0; iy < m_srcMainImg.getHeight(); ++iy) {
+						int dwPix = mainImg.getRGB(ix, iy);
+						dwPix =   (((dwPix >> 16) & 0xFF) * m_iMakeDarkerNumerator / m_iMakeDarkerDenominator << 16)
+								| (((dwPix >> 8) & 0xFF) * m_iMakeDarkerNumerator / m_iMakeDarkerDenominator << 8)
+								| (((dwPix) & 0xFF) * m_iMakeDarkerNumerator / m_iMakeDarkerDenominator);
+						mainImg.setRGB(ix, iy, dwPix);
+					}
 				}				
 			}
-			mSheet.drawImage(mainImg , 0.5, 0.5, 0.0 , 0.000, 0.000, 1f, bHintsForNewYear ? .799f : 1f);
+			mSheet.drawImage(mainImg , m_srcMainImg.getCenterPointX(), m_srcMainImg.getCenterPointY(), m_srcMainImg.dRot , 0, 0, 1f, m_iHintsForNewYear > 0 ? .798f : 1f);
 		} else {
 			bAddMoreFirework = true;
 		}
@@ -184,41 +195,40 @@ public class MakeSheetFeuerwerke extends Thread {
 			img1 = mkPicFeuerwerk(picRuedi2, 0.5f);
 			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.2,   0 , 0.000, 0.000, 0.250, 0.25));
 			img1 = mkPicFeuerwerk(picRuedi5, 0.4f);
-			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.3,   0 , 0.300, 0.250, 0.250, 0.25));
+			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.3,   0 , 0.000, 0.350, 0.250, 0.25));
 			img1 = mkPicFeuerwerk(picRuedi6, 0.4f);
-			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.3,   0 , 0.200, 0.200, 0.200, 0.25));
+			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.3,   0 , 0.100, 0.400, 0.200, 0.25));
 			img1 = mkPicFeuerwerk(picRuediKlo, 0.8f);
 			float rotC = (float)(2456-2528) / (2829-4267) * 0.8f;
 			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    ,  .5,  .5,-rotC, 0.920, 0.350, 0.080, 0.25f));
 			img1 = getPicFeuerwerk(26);
-			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.5,   0 , 0.400, 0.100, 0.080, 0.12));
+			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.5,   0 , 0.850, 0.300, 0.080, 0.12));
 			img1 = getPicFeuerwerk(8);
 			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.5,   0 , 0.050, 0.000, 0.100, 0.14));
 			img1 = getPicFeuerwerk(51);
-			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.5,   0 , 0.650, 0.200, 0.100, 0.11));
+			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.5,   0 , 0.000, 0.380, 0.150, 0.17));
 			img1 = getPicFeuerwerk(51);
-			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.5,   0 , 0.300, 0.200, 0.100, 0.11));
+			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.5,   0 , 0.000, 0.500, 0.120, 0.13));
 			img1 = getPicFeuerwerk(1);
 			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.5,   0 , 0.050, 0.200, 0.150, 0.18));
 			img1 = getPicFeuerwerk(11);
-			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.5,   0 , 0.400, 0.200, 0.058, 0.08));
+			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.5,   0 , 0.400, 0.450, 0.058, 0.08));
 			img1 = getPicFeuerwerk(31);
-			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.5,   0 , 0.650, 0.100, 0.100, 0.2));
+			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.5,   0 , 0.750, 0.000, 0.100, 0.2));
 			img1 = getPicFeuerwerk(50);
 			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.5,   0 , 0.850, 0.100, 0.150, 0.2));
 			img1 = getPicFeuerwerk(63);
 			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.5,   0 , 0.900, 0.000, 0.100, 0.2));
-			img1 = getPicFeuerwerk(74);
-			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.5,   0 , 0.280, 0.050, 0.150, 0.095));
-			img1 = getPicFeuerwerk(52);
-			mSheet.drawImageA(new MakeDarkTransparentRoundRect(img1.getImage(0)    , 0.5, 0.5,   0 , 0.580, 0.100, 0.200, 0.3));
 		} /* end if (bAddMoreFirework) */
-		if ((m_nOpt & 4) == 0) {
+		if (m_bWriteYear) {
 			writeYear(1.2f, 1.2f, 1.4f, 10);
 		}
-		if (bHintsForNewYear) {
+		if (m_iHintsForNewYear > 0) {
+			int nCols = 0;
+			SourceImage imgGutenRutsch = new SourceImage("https://i.pinimg.com/736x/a3/08/a0/a308a02a3689b335ccce028eb3d2bed9.jpg");
+			nCols += imgGutenRutsch.isOk() ? 1 : 0;
 			SourceImage imgFabianVerbrenntPapier = new SourceImage("http://www.3roeders.de/Signal/signal-2021-09-05-185912.jpg");
-			int nCols = imgFabianVerbrenntPapier.isOk() ? 1 : 0;
+			nCols += imgFabianVerbrenntPapier.isOk() ? 1 : 0;
 			// TGIF 2022 - week51
 			SourceImage imgXMasMenPutInGarbage = new SourceImage("https://blogger.googleusercontent.com/img/a/AVvXsEi1SSLp0KrgQCKk67f9ns9r_D9Gfnn2BC6mSHMX8ZO9U-9QmboN6AIOJSFcQhRRnfll9XSHYuy_mDxzQM8LM9KBr3NAE__K8W4UdT3J9tVbzQ-pQgxfIIzbmGz3vSinLaN-caSFJcGK0Q5Jlz_kx1itQW_B5cm28JzsgV9jVBxGKHs_LZvvG3_cl_js=s420");
 			if (imgXMasMenPutInGarbage.isOk()) {
@@ -229,20 +239,32 @@ public class MakeSheetFeuerwerke extends Thread {
 			if (imgImportantSpouseAtEndOfYear.isOk()) {
 				++nCols;
 			}
-			if (nCols < 5) {
+			if (nCols < m_iHintsForNewYear) {
 				++nCols; // Space for text: Ich brauche keine neuen Vorsätze ...
 			}
 			boolean bWriteToDoList;
-            bWriteToDoList = nCols < 5;
+            bWriteToDoList = nCols < m_iHintsForNewYear;
             if (bWriteToDoList) {
 				++nCols; // Space for ToDo Liste ...
+			}
+			boolean bWriteNewCal;
+			bWriteNewCal = nCols < m_iHintsForNewYear;
+			if (bWriteNewCal) {
+				++nCols; // Space for Hang up new calendar
 			}
 			final float wSteg = .006f;
 			final float wCol1 = (1 - (nCols-1)*wSteg) / nCols;
 			final Color colTxt = new Color(192,224,255);
 			mSheet.drawText("Achtung! Bitte im neuen Jahr "+ SHOW_YEAR +" beachten:", colTxt, Font.SANS_SERIF, Font.PLAIN, .1f, 0.75f, .8f, 0.048);
 			float xC = 0f;
+			if (imgGutenRutsch.isOk()) {
+				float wFac11 = mSheet.getUsuableHeight() / 5f / imgGutenRutsch.getHeight();
+				float wCol11 = wFac11 * imgGutenRutsch.getWidth();
+				mSheet.drawImage(imgGutenRutsch, 0.5, 0.5, 0,  xC, 0.800, wCol11, 0.200f);
+				xC += wCol11/mSheet.getUsuableWidth() + wSteg;
+			}
 			if (imgFabianVerbrenntPapier.isOk()) {
+				xC += wSteg;
 				float wCol11 = wCol1 * 1.2f; // ich mache dieses Feld ein bisschen breiter
 				float wText = wCol11/3f;
 				float wPic = wCol11-wText;
@@ -251,6 +273,14 @@ public class MakeSheetFeuerwerke extends Thread {
 				mSheet.drawText("vernichten", colTxt, Font.SERIF,      Font.PLAIN, xC,       0.885, wText, 0.025f);
 				mSheet.drawText("  gem\u00E4\u00DF",colTxt,Font.SERIF, Font.PLAIN, xC,       0.920, wText, 0.025f);
 				mSheet.drawText("DSGVO:",     colTxt, Font.SERIF,      Font.PLAIN, xC,       0.955, wText, 0.025f);
+				xC += wCol11 + wSteg;
+			}
+			if (bWriteNewCal) {
+				float wCol11 = wCol1 * 1.2f;
+				mSheet.drawText("Was machst Du an Silvester?",         colTxt, Font.SERIF,      Font.PLAIN, xC, 0.810, wCol11, 0.030f);
+				mSheet.drawText("Ich will um Mitternacht", colTxt, Font.SERIF, Font.PLAIN, xC, 0.860, wCol11, 0.020f);
+				mSheet.drawText("einen neuen Kalender aufh\u00E4ngen.", colTxt, Font.SERIF, Font.PLAIN, xC, 0.890, wCol11, 0.020f);
+				mSheet.drawText("Darauf freue ich mich schon das ganze Jahr.", colTxt, Font.SERIF, Font.PLAIN, xC, 0.940, wCol11, 0.020f);
 				xC += wCol11 + wSteg;
 			}
 			if (imgXMasMenPutInGarbage.isOk()) {
@@ -264,7 +294,7 @@ public class MakeSheetFeuerwerke extends Thread {
 				mSheet.drawText(" Kram",     coltx1, Font.SERIF,      Font.PLAIN, xC,       0.865, wText, 0.025f);
 				mSheet.drawText("weg-",      coltx1, Font.SERIF,      Font.PLAIN, xC,       0.900, wText, 0.025f);
 				mSheet.drawText("schmei\u00DFen",coltx1,Font.SERIF,   Font.PLAIN, xC,       0.935, wText, 0.025f);
-				xC += wCol1 + wSteg;
+				xC += wPic/mSheet.getUsuableWidth() + wSteg;
 			}
 			if (bWriteToDoList) {
 				mSheet.drawText("To-Do-Liste:",                        colTxt, Font.SERIF,      Font.PLAIN, xC, 0.810, wCol1, 0.030f);
@@ -288,7 +318,7 @@ public class MakeSheetFeuerwerke extends Thread {
 				mSheet.drawText("Die Alten sind noch",     colTxt, Font.SERIF, Font.PLAIN, xC, 0.920, wText, 0.025f);
 				mSheet.drawText("praktisch unangetastet",  colTxt, Font.SERIF, Font.PLAIN, xC, 0.955, wText, 0.025f);
 			}
-		} /* end if (bHintsForNewYear) */
+		} /* end if (m_bHintsForNewYear) */
 		mSheet.drawCalDates();
 		mSheet.writeExJpg(StrOUT_DIR);
 	} /* end of makeFeuerwerkBerlin() */
