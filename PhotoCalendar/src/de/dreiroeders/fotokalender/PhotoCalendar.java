@@ -184,6 +184,9 @@ public class PhotoCalendar extends FotoKalender {
                 if (img.isOk()) {
                     sheetCI = new CalendarSheetCenterImage(THIS_YEAR, Calendar.NOVEMBER, mDates);
                     sheetCI.setImage1(img);
+					sheetCI.addImage(new Draw1ImageI("https://posterschmiede.com/wp-content/uploads/2024/09/poster-copenhagen-2-shop-feature-600x840.webp"), null);
+					sheetCI.addImage(new Draw1ImageI("https://pixabay.com/de/images/download/varsbergsrolands-copenhagen-4052654_1920.jpg"), null);
+					sheetCI.addImage(new Draw1ImageI("https://pixabay.com/de/images/download/x-4746326_1920.jpg"), null);
                     sheetCI.addImage(new Draw1ImageI("https://gdkfiles.visitdenmark.com/files/382/164757_Nyhavn_Jacob-Schjrring-og-Simon-Lau.jpg?width=987"), null);
                     sheetCI.addImage(new Draw1ImageI("https://www.visitdenmark.de/sites/visitdenmark.com/files/styles/map_list/public/2019-03/Tivoli_Photo_Martin%20Heiberg_Copenhagen%20Media%20Center.jpg?h=170ba4b8&itok=7qOXyhyl"), null);
                     sheetCI.addImage(new Draw1ImageI("https://www.visitdenmark.de/sites/visitdenmark.com/files/styles/map_list/public/2019-03/Amalienborg-palace-copenhagen.jpg?h=4aa1a1ac&itok=rGM074dw"), null);

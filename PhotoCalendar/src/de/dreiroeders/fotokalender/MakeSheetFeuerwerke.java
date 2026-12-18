@@ -29,7 +29,7 @@ public class MakeSheetFeuerwerke extends Thread {
 			executor.m_srcMainImg = new Draw1ImageI("https://www.3roeders.de/SamsungGalS23/20251008_200334a.jpg");
 			executor.m_srcMainImg.dRot = -0.018f;
 		}
-		executor.m_iHintsForNewYear = (nOpt & 1) != 0 ? 5 : 0;
+		executor.m_iHintsForNewYear = (nOpt & 1) != 0 ? 7 : 0;
 		executor.m_bWriteYear = ((nOpt & 4) == 0);
 		executor.start();
 		return executor;
