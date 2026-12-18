@@ -184,6 +184,8 @@ public class PhotoCalendar extends FotoKalender {
                 if (img.isOk()) {
                     sheetCI = new CalendarSheetCenterImage(THIS_YEAR, Calendar.NOVEMBER, mDates);
                     sheetCI.setImage1(img);
+					sheetCI.addImage(new Draw1ImageI("https://images.pexels.com/photos/38747295/pexels-photo-38747295.jpeg"), null);
+					sheetCI.addImage(new Draw1ImageI("https://images.pexels.com/photos/31361105/pexels-photo-31361105.jpeg"), null);
 					sheetCI.addImage(new Draw1ImageI("https://posterschmiede.com/wp-content/uploads/2024/09/poster-copenhagen-2-shop-feature-600x840.webp"), null);
 					sheetCI.addImage(new Draw1ImageI("https://pixabay.com/de/images/download/varsbergsrolands-copenhagen-4052654_1920.jpg"), null);
 					sheetCI.addImage(new Draw1ImageI("https://pixabay.com/de/images/download/x-4746326_1920.jpg"), null);
