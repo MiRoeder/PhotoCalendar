@@ -92,7 +92,21 @@ public class Draw1ImageI extends SourceImage {
 	public void setCenterPoint(int xM, int yM) {
 		iCenterPoint = new Point(xM, yM);
 	}
-	
+
+	public int getCenterPointX() {
+		if (iCenterPoint == null) {
+			setCenterPoint(.5f, .5f);
+		}
+		return (int)(iCenterPoint.getX());
+	}
+
+	public int getCenterPointY() {
+		if (iCenterPoint == null) {
+			setCenterPoint(.5f, .5f);
+		}
+		return (int)(iCenterPoint.getY());
+	}
+
 	public void turnToFit() {
 		boolean bSrcLandscape = this.getWidth()    > this.getHeight();
 		boolean bTrgLandscape = iOutRect.getWidth()> iOutRect.getHeight();
