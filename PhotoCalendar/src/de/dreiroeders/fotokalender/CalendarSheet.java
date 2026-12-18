@@ -230,7 +230,7 @@ public class CalendarSheet {
 			mY0 = (int)(w2/30f+0.99);;
 			mX1 = w2/8+1;
 			mX9 = mX0;
-			mY9 = mY0*3;
+			mY9 = mY0;
 			mX5 = w2*7/8;
 			mY5 = h2;
 		} else

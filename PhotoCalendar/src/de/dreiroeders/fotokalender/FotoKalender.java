@@ -1431,10 +1431,11 @@ public class FotoKalender {
 			}
 			addVacations("{0,date,EE} Schulfrei", PersonalDate.ADRIANA_HAS_FREE, ferien1, ferien9);	//Osterferien
 			mDates.addCalEvent(PersonalDate.createDate("{0,date,EE} Schulfrei", easterSunday, +40, PersonalDate.ADRIANA_HAS_FREE)); //Tag nach Himmelfahrt
-			if (nYear != 2024) {
+			if (nYear == 2027) {
 			    mDates.addCalEvent(PersonalDate.createDate("{0,date,EE} Schulfrei", easterSunday, +51, PersonalDate.ADRIANA_HAS_FREE)); // Dienstag nach Pfingsten
+				mDates.addCalEvent(PersonalDate.createDate("{0,date,EE} Schulfrei", easterSunday, +52, PersonalDate.ADRIANA_HAS_FREE));
 			}
-			
+
 			// bridge day before or after May 1st:
 			GregorianCalendar april30 = new GregorianCalendar(THIS_YEAR, GregorianCalendar.APRIL, 30);
 			if (april30.get(GregorianCalendar.DAY_OF_WEEK) == GregorianCalendar.MONDAY) {
